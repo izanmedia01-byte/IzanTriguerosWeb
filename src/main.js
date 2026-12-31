@@ -86,14 +86,14 @@ const draw = () => { if (still && visible) scene?.render(performance.now()); };
 
 function onScroll() {
   const y = scrollY, vh = innerHeight, home = state.route === 'home';
-  const span = home ? (still ? vh : $('inicio').offsetHeight - vh * .92) : document.querySelector('.rhero').offsetHeight;
+  const span = home ? (still ? vh : $('inicio').offsetHeight * 1.12) : document.querySelector('.rhero').offsetHeight;
   const d = state.d = cl(y / span);
   visible = home ? y < $('inicio').offsetHeight : y < span;
   $('space').style.visibility = visible ? '' : 'hidden';
   $('space').style.setProperty('--d', d);
-  $('haze').style.opacity = home ? sm(.6, .97, d) : 0;
-  const h = document.querySelector('.stage'); if (home) { h.style.setProperty('--o', 1 - sm(.06, .36, d)); h.style.setProperty('--y', -d * 120 + 'px'); h.style.visibility = d > .4 ? 'hidden' : ''; }
-  B.dataset.tone = d < (home ? .78 : .93) ? 'dark' : 'light';
+  $('haze').style.opacity = home ? .3 * sm(.55, 1, d) : 0; /* nunca llega a tapar la Luna: eso lo hace el contenido al subir */
+  const h = document.querySelector('.stage'); if (home) { h.style.setProperty('--o', 1 - sm(.05, .3, d)); h.style.setProperty('--y', -d * 120 + 'px'); h.style.visibility = d > .4 ? 'hidden' : ''; }
+  B.dataset.tone = (home ? $('inicio').offsetHeight - y > 64 + vh * .2 : d < .93) ? 'dark' : 'light';
   B.dataset.sky = visible && d < (home ? .5 : .9) ? 1 : 0;
   $('prog').style.transform = `scaleX(${cl(y / Math.max(1, document.documentElement.scrollHeight - vh))})`;
   draw();

@@ -72,7 +72,7 @@ background:linear-gradient(#05070b,#05070b) center/100% 5px no-repeat,linear-gra
 
 /* ---- portada ---- */
 .sealed .in{opacity:0}
-.drop{height:215svh}.stage{position:sticky;top:0;height:100svh;min-height:560px;color:#fff;overflow:hidden}
+.drop{height:195svh}.stage{position:sticky;top:0;height:100svh;min-height:560px;color:#fff;overflow:hidden}
 .hero{height:100%;padding-top:80px;padding-bottom:24svh;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:5vw;align-items:center;opacity:var(--o,1);transform:translateY(var(--y,0))}
 .hero .ttl{font-size:clamp(42px,6.300vw,88px);line-height:.98;letter-spacing:-.04em;margin:12px 0 22px}
 .tag{font-size:15px;color:var(--silver);letter-spacing:.02em}.loc{font-weight:500}.sub{color:var(--silver);max-width:52ch;margin-top:4px}
@@ -214,3 +214,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 @media(hover:hover){.tilt:hover .cov img{transform:scale(1.05)}}
 .certs .tl{min-height:0;margin-top:10px;font-size:15px}
 #foot{background:var(--soil2)}
+
+/* niebla que acompaña al contenido cuando sube sobre la Luna */
+#home>.surface::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:26svh;pointer-events:none;background:linear-gradient(#f3f5f900,color-mix(in srgb,var(--soil) 28%,transparent) 45%,color-mix(in srgb,var(--soil) 74%,transparent) 78%,var(--soil))}
