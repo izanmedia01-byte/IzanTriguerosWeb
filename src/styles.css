@@ -217,3 +217,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 
 /* niebla que acompaña al contenido cuando sube sobre la Luna */
 #home>.surface::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:26svh;pointer-events:none;background:linear-gradient(#f3f5f900,color-mix(in srgb,var(--soil) 28%,transparent) 45%,color-mix(in srgb,var(--soil) 74%,transparent) 78%,var(--soil))}
+.panel{overflow:clip}

@@ -52,22 +52,21 @@ const gauge = (v, code, sub) => {
   const P = (deg, r) => { const a = (deg + 135) * Math.PI / 180; return [(150 + Math.cos(a) * r).toFixed(1), (150 + Math.sin(a) * r).toFixed(1)]; };
   const ticks = Array.from({ length: 60 }, (_, i) => { const d = i / 59 * 270, [a, b] = P(d, 108), [c, e] = P(d, i % 10 ? 126 : 131); return `<path class="${i < v * 10 ? 'on' : ''}" style="--i:${i}" d="M${a} ${b}L${c} ${e}"/>`; }).join('');
   const names = LV.map((l, i) => { const [x, y] = P(i * 45 + 22.5, 143); return `<text x="${x}" y="${y}" class="${i + 1 <= v ? 'on' : ''}">${l}</text>`; }).join('');
-  return `<div class="gauge" style="--to:${v / 6 * 270}deg"><svg viewBox="-4 -4 308 292" aria-hidden="true"><circle cx="150" cy="150" r="96"/>${ticks}${names}<g class="hand"><path d="M61 212l-9.500 6.700"/><circle cx="67.200" cy="207.900" r="4.500"/></g></svg><div class="code mono">${code}${sub && t(sub, 'small')}</div></div>`;
+  return `<div class="gauge" style="--to:${((Math.round(v * 10) - 1) / 59 * 270).toFixed(1)}deg"><svg viewBox="-4 -4 308 292" aria-hidden="true"><circle cx="150" cy="150" r="96"/>${ticks}${names}<g class="hand"><path d="M73.3 226.7l-8.200 8.200"/><circle cx="78.600" cy="221.400" r="4.500"/></g></svg><div class="code mono">${code}${sub && t(sub, 'small')}</div></div>`;
 };
 const lan = (k, v, code, sub, lvl, note = '') => `<li class="rv">${gauge(v, code, sub)}<div><h3 data-i="${k}"></h3>${lvl && `<p class="mono" data-i="${lvl}"></p>`}${note && t(note, 'p', 'note')}</div></li>`;
 const nat = t('codeN', 'b', 'nat');
-const languages = `<section id="idiomas" class="wrap sec"><h2 class="rv" data-i="lanTitle"></h2><div class="pw tilt"><div class="panel tele"><ul>${lan('lEs', 6, nat, 'gaugeN', 'native')}${lan('lVa', 6, nat, 'gaugeN', 'native')}${lan('lEn', 4.5, '<b>B2+</b>', '', '', 'enNote')}</ul></div></div>
+const languages = `<section id="idiomas" class="wrap sec"><h2 class="rv" data-i="lanTitle"></h2><div class="pw tilt"><div class="panel tele"><ul>${lan('lEs', 6, nat, 'gaugeN', 'native')}${lan('lVa', 6, nat, 'gaugeN', 'native')}${lan('lEn', 4.3, '<b>B2+</b>', '', '', 'enNote')}</ul></div></div>
 <h3 class="subh rv" data-i="certTitle"></h3><div class="certs">
 ${[['<h4 data-i="camName"></h4>', 'camDate'], ['<h4>Python Start — Algorithmics Academy</h4>', 'pyDate'], ['<h4>Robotix Castellón</h4>', 'rbText'], ['<h4>Space Camp Valencia</h4>', 'scText', ext(LINKS.spacecamp, 'scCta', 'tl cover')]].map(([h, d, a = '']) => panel(`${h}<div><p class="mono" data-i="${d}"></p>${a}</div>`, a ? 'tilt link' : 'tilt')).join('')}</div></section>`;
 
-const aw = (date, name, k, link = '') => `<li class="rv"><span class="mono">${date}</span><div><h3 lang="es">${name}</h3><p data-i="${k}"></p></div>${link}</li>`;
+const aw = (date, name, k, link = '') => `<li class="rv"><span class="mono">${date}</span><div><h3>${name}</h3><p data-i="${k}"></p></div>${link}</li>`;
 const awards = `<section id="premios" class="wrap sec"><h2 class="rv" data-i="awTitle"></h2><ol class="aw">
-${aw(t('dApr26'), '2.º Premio Vilaciència 2026', 'a1', ext(LINKS.vilaciencia, 'a1Cta', 'tl'))}${aw('2026–2027', 'Beca Fundación Amancio Ortega', 'a2')}${aw(t('dJun25'), 'Diploma de Felicitación 3.º ESO', 'a3')}
-${aw('2025', 'Participación en Water Rockets 2025', 'a4')}${aw(t('dJun24'), 'Certificado de Buenas Calificaciones 2.º ESO', 'a5')}${aw(t('dMar24'), '<span lang="ca">Proves Cangur 2024</span>', 'a6')}</ol></section>`;
+${aw(t('dApr26'), t('a1T'), 'a1', ext(LINKS.vilaciencia, 'a1Cta', 'tl'))}${aw('2026–2027', t('a2T'), 'a2')}${aw(t('dJun25'), t('a3T'), 'a3')}
+${aw('2025', t('a4T'), 'a4')}${aw(t('dJun24'), t('a5T'), 'a5')}${aw(t('dMar24'), '<span lang="ca">Proves Cangur 2024</span>', 'a6')}</ol></section>`;
 
-const HL = ['El sueño americano de Izan: El estudiante de Castellón que cruzará el charco gracias a Amancio Ortega y que sueña con ir al espacio', 'La beca de Amancio Ortega ‘despega’ el sueño por el espacio del castellonense Izan Trigueros'];
 const news = `<section id="news" class="wrap sec"><h2 class="rv" data-i="newsTitle"></h2><div class="two">
-${HL.map((h, i) => panel(`<div class="shot"><img src="${ASSETS.news['noticia' + (i + 1)]}" ${wh('noticia' + (i + 1))} data-alt="n${i + 1}Alt" loading="lazy">${t('photoSoon', 'span', 'ns')}</div><h3><a class="cover" lang="es" href="${LINKS['noticia' + (i + 1)]}" target="_blank" rel="noopener noreferrer">${h}</a><span class="ol" data-orig="es" data-title="origLang">ES</span></h3><span class="tl">${t('readNews')}${ico('out')}${t('newTab', 'span', 'sr')}</span>`, 'link tilt nw')).join('')}
+${[0, 1].map(i => panel(`<div class="shot"><img src="${ASSETS.news['noticia' + (i + 1)]}" ${wh('noticia' + (i + 1))} data-alt="n${i + 1}Alt" loading="lazy">${t('photoSoon', 'span', 'ns')}</div><h3><a class="cover" data-i="n${i + 1}T" href="${LINKS['noticia' + (i + 1)]}" target="_blank" rel="noopener noreferrer"></a><span class="ol" data-orig="es" data-title="origLang">ES</span></h3><span class="tl">${t('readNews')}${ico('out')}${t('newTab', 'span', 'sr')}</span>`, 'link tilt nw')).join('')}
 ${panel(`<div class="aplogo">${logo('apunt', 'À Punt')}</div><div class="player" id="player"><h3 data-i="apTitle"></h3>
 <div class="wavebox" aria-hidden="true">${Array.from({ length: 56 }, (_, i) => `<i style="--h:${(22 + 70 * Math.abs(Math.sin(i * .9) * Math.sin(i * .37 + 1))).toFixed(0)}%;--k:${(i * 37 % 11) / 10}s"></i>`).join('')}</div>
 <div class="ctl"><button type="button" id="pp" class="play">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5l11 7-11 7z"/><path class="b" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>'}</button>
